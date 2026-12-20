@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parrot Quest</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem auto; max-width: 720px; padding: 0 1rem; line-height: 1.5; }
+    .langs { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .lang { border: 1px solid #ccc; border-radius: 8px; padding: .5rem 1rem; }
+    li { margin: .25rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Parrot Quest</h1>
+  <p>Adquirir → Praticar → Ajustar</p>
+
+  <h2>Idiomas</h2>
+  <div class="langs">
+    {% for language in languages %}
+      <span class="lang">{{ language.name }} ({{ language.code }})</span>
+    {% empty %}
+      <p>Nenhum idioma cadastrado.</p>
+    {% endfor %}
+  </div>
+
+  <h2>Fila de reteste ({{ queue|length }})</h2>
+  <ul>
+    {% for point in queue %}
+      <li><strong>{{ point.term }}</strong> — {{ point.language.name }}</li>
+    {% empty %}
+      <li>Nada travado.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Sessões recentes</h2>
+  <ul>
+    {% for session in sessions %}
+      <li>{{ session.date }} · {{ session.language.name }} · {{ session.theme }}</li>
+    {% empty %}
+      <li>Nenhuma sessão registrada ainda.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
