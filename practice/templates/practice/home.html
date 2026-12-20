@@ -9,11 +9,25 @@
     .langs { display: flex; gap: .5rem; flex-wrap: wrap; }
     .lang { border: 1px solid #ccc; border-radius: 8px; padding: .5rem 1rem; }
     li { margin: .25rem 0; }
+    .stats { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .stat { border: 1px solid #ccc; border-radius: 8px; padding: .75rem 1rem; min-width: 120px; }
+    .stat strong { display: block; font-size: 1.6rem; }
+    .bar { background: #e5e5e5; border-radius: 999px; height: 12px; overflow: hidden; }
+    .bar > div { background: #2e7d32; height: 100%; }
   </style>
 </head>
 <body>
   <h1>Parrot Quest</h1>
   <p>Adquirir → Praticar → Ajustar</p>
+
+  <h2>Consistência</h2>
+  <div class="stats">
+    <div class="stat"><strong>{{ sessions_this_week }}</strong> sessões esta semana</div>
+    <div class="stat"><strong>{{ fixed_points }}</strong> pontos corrigidos</div>
+    <div class="stat"><strong>{{ retest_points }}</strong> na fila de reteste</div>
+  </div>
+  <p>{{ fixed_percent }}% dos pontos já saíram limpos</p>
+  <div class="bar"><div style="width: {{ fixed_percent }}%"></div></div>
 
   <h2>Idiomas</h2>
   <div class="langs">
