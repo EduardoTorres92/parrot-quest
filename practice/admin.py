@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Language, Session, StuckPoint
+
+admin.site.register(Language)
+admin.site.register(Session)
+admin.site.register(StuckPoint)
